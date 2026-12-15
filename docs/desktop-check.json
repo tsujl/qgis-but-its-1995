@@ -1,0 +1,14 @@
+{
+  "qgis": "4.4.0-Auckland",
+  "qt": "6.11.3",
+  "plugin_loader": "PASS",
+  "real_desktop_toggle_and_unload": "PASS",
+  "layer_data_crs_and_symbology_unchanged": "PASS",
+  "project_dirty_after_ui_relayout": false,
+  "screenshots": [
+    "qgis-1995.png",
+    "control-panel.png",
+    "qgis-present.png"
+  ],
+  "demo_data": "Fictional in-memory coastline and contour lines; no external dataset."
+}

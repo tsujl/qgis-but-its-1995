@@ -1,0 +1,17 @@
+[general]
+name=QGIS but it’s 1995
+description=A Windows 95 inspired skin. Raised buttons. Navy title bars. Absolutely no cloud required.
+about=A reversible classic skin for QGIS: silver controls, hard bevels, navy selection, and original pixel icons. Enable the plugin to travel to 1995. Toggle the 95 button to come back. Native OS window decorations and map rendering are left alone.
+version=0.1.0
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
+author=tsujl
+email=180871193+tsujl@users.noreply.github.com
+repository=https://github.com/tsujl/qgis-but-its-1995
+tracker=https://github.com/tsujl/qgis-but-its-1995/issues
+homepage=https://github.com/tsujl/qgis-but-its-1995
+category=Plugins
+tags=theme,retro,windows95,1995,gui,qss
+icon=assets/icons/retro.svg
+experimental=True
+hasProcessingProvider=no
