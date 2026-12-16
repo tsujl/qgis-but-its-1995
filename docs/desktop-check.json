@@ -8,7 +8,9 @@
   "screenshots": [
     "qgis-1995.png",
     "control-panel.png",
-    "qgis-present.png"
+    "qgis-present.png",
+    "note-cover.png"
   ],
-  "demo_data": "Fictional in-memory coastline and contour lines; no external dataset."
+  "demo_data": "Hand-defined 9 and 5 islands and illustrative inset contours. Entirely fictional; no real DEM.",
+  "demo_geopackage": "demo/1995-island.gpkg"
 }
