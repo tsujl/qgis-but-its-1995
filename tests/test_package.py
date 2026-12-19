@@ -23,6 +23,9 @@ class PackageTests(unittest.TestCase):
                 names = archive.namelist()
                 self.assertTrue(all(n.startswith("qgis_but_its_1995/") for n in names))
                 self.assertTrue(all("__pycache__" not in n for n in names))
+                self.assertNotIn("qgis_but_its_1995/assets/icons/dash.svg", names)
+                self.assertTrue(all(Path(n).suffix in (".py", ".txt", ".qss", ".svg")
+                                    or Path(n).name in ("LICENSE", "COPYING") for n in names))
                 for required in ("__init__.py", "plugin.py", "theme.py", "metadata.txt", "LICENSE", "COPYING", "assets/classic.qss"):
                     self.assertIn("qgis_but_its_1995/" + required, names)
                 metadata = configparser.ConfigParser()
