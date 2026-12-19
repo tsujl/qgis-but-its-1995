@@ -145,6 +145,24 @@ QToolButton::menu-button {
 
 この修正は，単色の正方形アイコンを描画して全ピクセルが残るか検査した．Qt 5／6で，アイコンサイズ16・24・32・48 px，表示倍率100・150・200%を確認した．テストはmacOS上のオフスクリーン描画であり，Windows実機での確認とは区別している．
 
+### チェックボックスは，描画するクラスごとに指定する
+
+0.1.1までは通常の`QCheckBox::indicator`だけを指定していたため，Scale Bar設定の「Enable Scale Bar」で枠が消えていた．この項目はチェック可能な`QGroupBox`の見出しであり，別の`::indicator`を使う．0.1.2では，グループ見出しと表・ツリー内のチェックにも同じ指定を適用した．
+
+```css
+QCheckBox::indicator, QGroupBox::indicator, QAbstractItemView::indicator {
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent;
+    image: url("@ASSETS@/icons/checkbox-unchecked.svg");
+}
+```
+
+未チェック・チェック・中間状態と，それぞれの無効状態には個別のSVGを用意している．白背景の表でも枠の四辺が見えるよう，枠もSVG内に含めた．グループ見出しには縦の余白を設け，150%表示で枠の上端が欠けるケースも修正した．メニュー内の選択行では，濃紺の背景に対してチェック印を白くする．
+
+検証では通常のチェック，グループ見出し，折り畳み可能な見出し，リスト・ツリー・表を使い，各68通りの状態をQt 5／6と100・150・200%表示で確認した．さらにQGIS 3.44と4.4本体のScale Bar設定を開き，未チェック時の枠とクリックによる切り替えを確認している．
+
 ![プラグインの設定画面](../control-panel.png)
 
 ## 5．既存ツールのアイコンを差し替え，必要な場合だけ戻す

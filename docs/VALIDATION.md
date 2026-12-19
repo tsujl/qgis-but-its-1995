@@ -1,5 +1,16 @@
 # Validation — 2026-12-15
 
+## 0.1.2: checkbox/group-heading audit
+
+See [CHECKBOX_FIX.md](CHECKBOX_FIX.md). The 68-case render matrix passed on Qt 5
+and Qt 6 at scale 1, 1.5, and 2 (408 combinations). The suite also verifies clicks,
+disabled controls/rows, selected menu checks, and radio states. The actual Scale
+Bar dialog's unchecked indicator and click behavior were checked in both QGIS
+3.44.15 and 4.4.0 desktop applications using disposable offscreen profiles.
+The regular seven lifecycle tests and three toolbar tests were rerun on both
+versions. Windows-native rendering and third-party custom-painted widgets remain
+unverified.
+
 ## 0.1.1: toolbar popup and overflow geometry
 
 See [TOOLBAR_FIX.md](TOOLBAR_FIX.md) for the reproduced clipping, QSS changes,

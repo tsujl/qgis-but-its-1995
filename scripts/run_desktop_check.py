@@ -3,9 +3,11 @@ import os
 from pathlib import Path
 import plistlib
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+check_script = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "scripts/desktop_check.py"
 app = Path(os.environ.get("QGIS_APP", "/Applications/QGIS-4.4.app"))
 with (app / "Contents/Info.plist").open("rb") as info:
     executable = plistlib.load(info)["CFBundleExecutable"]
@@ -32,6 +34,6 @@ with tempfile.TemporaryDirectory(prefix="retro95-desktop-") as directory:
     result = subprocess.run([
         str(app / "Contents/MacOS" / executable), "--nologo", "--noplugins", "--noversioncheck",
         "--profiles-path", directory, "--profile", "retro95-test", "--lang", "en",
-        "--code", str(ROOT / "scripts/desktop_check.py"),
+        "--code", str(check_script),
     ], env=env, timeout=90)
     raise SystemExit(result.returncode)

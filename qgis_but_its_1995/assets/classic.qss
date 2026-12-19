@@ -74,6 +74,12 @@ QMenu::separator { height: 1px; background: #808080; margin: 3px 2px; }
 QMenu::right-arrow { image: url("@ASSETS@/icons/right.svg"); width: 4px; height: 7px; }
 QMenu::indicator { width: 13px; height: 13px; }
 QMenu::indicator:checked { image: url("@ASSETS@/icons/check.svg"); }
+QMenu::indicator:checked:selected { image: url("@ASSETS@/icons/check-white.svg"); }
+QMenu::indicator:checked:disabled { image: url("@ASSETS@/icons/check-disabled.svg"); }
+QMenu::indicator:exclusive:unchecked { image: url("@ASSETS@/icons/radio.svg"); }
+QMenu::indicator:exclusive:checked { image: url("@ASSETS@/icons/radio-checked.svg"); }
+QMenu::indicator:exclusive:unchecked:disabled { image: url("@ASSETS@/icons/radio-disabled.svg"); }
+QMenu::indicator:exclusive:checked:disabled { image: url("@ASSETS@/icons/radio-checked-disabled.svg"); }
 QLineEdit, QTextEdit, QPlainTextEdit, QAbstractItemView,
 QSpinBox, QDoubleSpinBox, QDateEdit, QTimeEdit, QDateTimeEdit {
     background: #ffffff; color: #000000;
@@ -112,19 +118,32 @@ QAbstractSpinBox::up-button:pressed, QAbstractSpinBox::down-button:pressed { bor
 QAbstractSpinBox::up-arrow { image: url("@ASSETS@/icons/up.svg"); width: 7px; height: 4px; }
 QAbstractSpinBox::down-arrow { image: url("@ASSETS@/icons/down.svg"); width: 7px; height: 4px; }
 QCheckBox, QRadioButton { spacing: 6px; background: transparent; }
-QCheckBox::indicator {
-    width: 11px; height: 11px; background: #ffffff;
-    border-top: 2px solid #808080; border-left: 2px solid #808080;
-    border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff;
+/* Qt uses different indicator subcontrols for ordinary checkboxes, checkable
+   group headings, and item delegates. Give all three an explicit frame. */
+QCheckBox::indicator, QGroupBox::indicator, QAbstractItemView::indicator {
+    width: 16px; height: 16px; border: none; background: transparent;
+    image: url("@ASSETS@/icons/checkbox-unchecked.svg");
 }
-QCheckBox::indicator:checked { image: url("@ASSETS@/icons/check.svg"); }
-QCheckBox::indicator:indeterminate { image: url("@ASSETS@/icons/dash.svg"); }
-QCheckBox::indicator:disabled { background: #c0c0c0; }
+QCheckBox::indicator:unchecked, QGroupBox::indicator:unchecked,
+QAbstractItemView::indicator:unchecked { image: url("@ASSETS@/icons/checkbox-unchecked.svg"); }
+QCheckBox::indicator:checked, QGroupBox::indicator:checked,
+QAbstractItemView::indicator:checked { image: url("@ASSETS@/icons/checkbox-checked.svg"); }
+QCheckBox::indicator:indeterminate, QAbstractItemView::indicator:indeterminate {
+    image: url("@ASSETS@/icons/checkbox-mixed.svg");
+}
+QCheckBox::indicator:unchecked:disabled, QGroupBox::indicator:unchecked:disabled,
+QAbstractItemView::indicator:unchecked:disabled { image: url("@ASSETS@/icons/checkbox-unchecked-disabled.svg"); }
+QCheckBox::indicator:checked:disabled, QGroupBox::indicator:checked:disabled,
+QAbstractItemView::indicator:checked:disabled { image: url("@ASSETS@/icons/checkbox-checked-disabled.svg"); }
+QCheckBox::indicator:indeterminate:disabled,
+QAbstractItemView::indicator:indeterminate:disabled { image: url("@ASSETS@/icons/checkbox-mixed-disabled.svg"); }
 QCheckBox:focus, QRadioButton:focus { outline: 1px dotted #000000; }
 QRadioButton::indicator { width: 14px; height: 14px; image: url("@ASSETS@/icons/radio.svg"); }
 QRadioButton::indicator:checked { image: url("@ASSETS@/icons/radio-checked.svg"); }
-QGroupBox { background: transparent; border: 1px solid #808080; margin-top: 9px; padding-top: 8px; }
-QGroupBox::title { subcontrol-origin: margin; left: 9px; padding: 0px 3px; background: #c0c0c0; }
+QRadioButton::indicator:unchecked:disabled { image: url("@ASSETS@/icons/radio-disabled.svg"); }
+QRadioButton::indicator:checked:disabled { image: url("@ASSETS@/icons/radio-checked-disabled.svg"); }
+QGroupBox { background: transparent; border: 1px solid #808080; margin-top: 1.5em; padding-top: 8px; }
+QGroupBox::title { subcontrol-origin: margin; left: 9px; padding: 1px 3px; background: #c0c0c0; }
 QTabWidget::pane { border: 2px outset #eeeeee; }
 QTabBar::tab {
     background: #c0c0c0; color: #000000; padding: 5px 10px;

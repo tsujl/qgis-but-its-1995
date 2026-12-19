@@ -6,6 +6,8 @@ A deliberately old-fashioned QGIS skin inspired by Windows 95. Silver controls,
 hard raised buttons, inset inputs, navy selections, and original pixel icons.
 Same GIS, different decade.
 
+Version 0.1.2 fixes missing checkbox frames on group headings and unifies ordinary,
+item-view, mixed, and disabled check states. See [the checkbox audit](docs/CHECKBOX_FIX.md).
 Version 0.1.1 fixes toolbar icons covered by popup arrows and restores the native
 overflow chevron. See [the fix and render checks](docs/TOOLBAR_FIX.md).
 

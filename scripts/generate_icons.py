@@ -42,7 +42,23 @@ def main():
     save('settings', [rect(1,1,14,14,black),rect(2,2,12,12,'#c0c0c0'),rect(4,3,1,10,gray),rect(8,3,1,10,gray),rect(12,3,1,10,gray),rect(3,5,3,3,black),rect(7,9,3,3,black),rect(11,4,3,3,black),rect(3,5,2,2,white),rect(7,9,2,2,white),rect(11,4,2,2,white)])
     save('terminal',[rect(0,1,16,14,black),rect(1,2,14,2,navy),rect(1,5,14,9,black),path('M3 7L6 9L3 11V10L5 9L3 8Z',white),rect(7,11,4,1,white)])
     save('check',[path('M1 5H3V7H5V5H7V3H9V1H11V4H9V6H7V8H5V10H3V8H1Z',black)],12,12)
+    for name, color in (('check-white', white), ('check-disabled', '#606060')):
+        save(name,[path('M1 5H3V7H5V5H7V3H9V1H11V4H9V6H7V8H5V10H3V8H1Z',color)],12,12)
     save('dash',[rect(2,5,8,3,gray)],12,12)
+    # Complete indicator artwork keeps all four frame edges visible even on
+    # white item views. Do not depend on native checkbox drawing underneath QSS.
+    for disabled in (False, True):
+        face, edge, inner, mark = (('#c0c0c0', '#999999', '#808080', '#606060')
+                                   if disabled else (white, '#808080', '#404040', black))
+        frame = [rect(0,0,16,16,edge), rect(1,1,14,14,face),
+                 rect(1,1,14,1,inner), rect(1,1,1,14,inner)]
+        for state in ('unchecked','checked','mixed'):
+            parts = list(frame)
+            if state == 'checked':
+                parts.append(path('M3 7H5V9H6V7H8V5H10V3H12V6H10V8H8V10H6V12H5V10H3Z',mark))
+            elif state == 'mixed':
+                parts.append(rect(4,6,7,3,mark))
+            save('checkbox-' + state + ('-disabled' if disabled else ''), parts,16,16)
     save('up',[path('M3 0H4V1H5V2H6V3H7V4H0V3H1V2H2V1H3Z',black)],7,4)
     save('down',[path('M0 0H7V1H6V2H5V3H4V4H3V3H2V2H1V1H0Z',black)],7,4)
     save('left',[path('M0 3V4H1V5H2V6H3V7H4V0H3V1H2V2H1V3Z',black)],4,7)
@@ -52,6 +68,9 @@ def main():
     radio = [path('M4 0H10V1H12V3H13V4H14V10H13V12H11V13H10V14H4V13H2V11H1V10H0V4H1V2H3V1H4Z',gray),path('M4 2H10V3H11V4H12V10H11V11H10V12H4V11H3V10H2V4H3V3H4Z',white)]
     save('radio',radio,14,14)
     save('radio-checked',radio+[rect(5,4,4,6,black),rect(4,5,6,4,black)],14,14)
+    radio_disabled = [part.replace(white, '#c0c0c0') for part in radio]
+    save('radio-disabled', radio_disabled,14,14)
+    save('radio-checked-disabled',radio_disabled+[rect(5,4,4,6,'#606060'),rect(4,5,6,4,'#606060')],14,14)
     save('grip',[rect(2,y,2,2,gray) for y in (2,6,10)]+[rect(4,y,2,2,white) for y in (3,7,11)],8,16)
     # A tiny CRT with an original green map, not the Windows flag or QGIS logo.
     save('retro',[rect(1,1,29,23,black),rect(2,2,27,21,'#c0c0c0'),rect(3,3,25,18,gray),rect(4,4,23,16,black),rect(5,5,21,14,'#008080'),path('M6 8H10V6H16V8H20V11H24V15H20V18H15V16H11V14H7Z','#00c000'),path('M9 6H10V11H13V14H17V18H15V15H12V12H9Z',yellow),rect(12,24,7,3,gray),rect(8,27,15,2,black),rect(21,18,10,13,black),rect(22,19,8,11,navy),path('M23 20H26V24H24V25H23V24H25V23H23Z',white),path('M27 20H30V21H28V22H30V26H27V25H29V23H27Z',white)],32,32)
