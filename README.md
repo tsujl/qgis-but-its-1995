@@ -6,6 +6,9 @@ A deliberately old-fashioned QGIS skin inspired by Windows 95. Silver controls,
 hard raised buttons, inset inputs, navy selections, and original pixel icons.
 Same GIS, different decade.
 
+Version 0.1.1 fixes toolbar icons covered by popup arrows and restores the native
+overflow chevron. See [the fix and render checks](docs/TOOLBAR_FIX.md).
+
 [日本語のインストール手順](docs/INSTALL_ja.md)
 
 ![QGIS with the classic skin enabled](docs/qgis-1995.png)

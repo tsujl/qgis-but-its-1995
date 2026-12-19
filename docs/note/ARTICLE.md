@@ -126,6 +126,25 @@ QPushButton:pressed, QToolButton:pressed, QToolButton:checked {
 
 設定画面には`QDialog.setStyleSheet()`でも同じQSSを適用している．このため，QGIS全体の1995モードを解除しても，設定画面自体はクラシックな外観を保つ．
 
+### メニュー付きツールボタンの領域を確保する
+
+初版では，分割メニューの幅だけを指定し，親ボタンの右余白を増やしていなかった．このため，メニュー領域がアイコンの右側に重なった．0.1.1では，`MenuButtonPopup`に対応する`popupMode="1"`のボタンへ，メニューの幅を含む右余白を指定した．
+
+```css
+QToolButton { padding: 4px; margin: 1px; }
+QToolButton[popupMode="1"] { padding-right: 18px; }
+QToolButton::menu-button {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 13px;
+    border-left: 1px solid #808080;
+}
+```
+
+右側の18 pxは，通常の余白4 pxと，メニュー部分13 px＋境界線1 pxの合計である．分割しないメニューの矢印は，`::menu-indicator`で下端の余白へ配置した．また，ツールバーの幅が不足したときに表示されるQtの`qt_toolbar_ext_button`は固定幅なので，余白を0，枠線を1 pxとする個別指定を加えた．通常のボタンと同じ余白を適用すると，「»」自体が隠れるためである．
+
+この修正は，単色の正方形アイコンを描画して全ピクセルが残るか検査した．Qt 5／6で，アイコンサイズ16・24・32・48 px，表示倍率100・150・200%を確認した．テストはmacOS上のオフスクリーン描画であり，Windows実機での確認とは区別している．
+
 ![プラグインの設定画面](../control-panel.png)
 
 ## 5．既存ツールのアイコンを差し替え，必要な場合だけ戻す

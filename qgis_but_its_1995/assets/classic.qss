@@ -32,13 +32,26 @@ QPushButton:pressed, QToolButton:pressed, QToolButton:checked {
 }
 QPushButton:focus, QToolButton:focus { outline: 1px dotted #000000; outline-offset: -5px; }
 QPushButton:disabled, QToolButton:disabled, QComboBox:disabled { color: #707070; background-color: #c0c0c0; }
-QToolButton { padding: 3px; margin: 1px; }
+/* Keep the icon separate from both types of popup affordance. The padding
+   belongs to Qt's size hint, so it scales with the configured icon size. */
+QToolButton { padding: 4px; margin: 1px; }
+QToolButton[popupMode="1"] { padding-right: 18px; }
 QToolButton:hover { background-color: #d4d4d4; }
 QToolButton::menu-button {
-    width: 12px; background-color: #c0c0c0;
+    subcontrol-origin: padding; subcontrol-position: top right;
+    width: 13px; background-color: #c0c0c0;
     border-left: 1px solid #808080;
 }
+QToolButton::menu-button:pressed { background-color: #b0b0b0; border-left-color: #404040; }
 QToolButton::menu-arrow { image: url("@ASSETS@/icons/down.svg"); width: 7px; height: 4px; }
+QToolButton::menu-indicator {
+    image: url("@ASSETS@/icons/down.svg"); width: 7px; height: 4px;
+    subcontrol-origin: padding; subcontrol-position: bottom right;
+    right: 0px; bottom: 0px;
+}
+/* Qt's fixed-width toolbar overflow button cannot fit normal icon padding. */
+QToolButton#qt_toolbar_ext_button { padding: 0px; margin: 0px; border: 1px outset #eeeeee; }
+QToolButton#qt_toolbar_ext_button:pressed { border: 1px inset #eeeeee; }
 QToolBar {
     spacing: 2px; padding: 2px;
     border-top: 1px solid #ffffff;

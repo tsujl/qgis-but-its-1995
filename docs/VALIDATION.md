@@ -1,5 +1,14 @@
 # Validation — 2026-12-15
 
+## 0.1.1: toolbar popup and overflow geometry
+
+See [TOOLBAR_FIX.md](TOOLBAR_FIX.md) for the reproduced clipping, QSS changes,
+and regression checks. `tests/qgis_toolbar.py` adds 48 diagnostic render cases
+and tests for separate split-button click targets and accessible native overflow.
+The three test methods were run with Qt 5 and Qt 6 at scale 1, 1.5, and 2.
+The seven existing lifecycle/restoration tests passed on both QGIS versions.
+Windows-native behavior remains unverified. Screenshots now use the corrected skin.
+
 ## 2026-12-16: 1995 Island screenshots
 
 The demo map now consists of two original digit-shaped islands, **9** and **5**.
