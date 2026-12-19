@@ -72,8 +72,17 @@ def main():
     save('radio-disabled', radio_disabled,14,14)
     save('radio-checked-disabled',radio_disabled+[rect(5,4,4,6,'#606060'),rect(4,5,6,4,'#606060')],14,14)
     save('grip',[rect(2,y,2,2,gray) for y in (2,6,10)]+[rect(4,y,2,2,white) for y in (3,7,11)],8,16)
-    # A tiny CRT with an original green map, not the Windows flag or QGIS logo.
-    save('retro',[rect(1,1,29,23,black),rect(2,2,27,21,'#c0c0c0'),rect(3,3,25,18,gray),rect(4,4,23,16,black),rect(5,5,21,14,'#008080'),path('M6 8H10V6H16V8H20V11H24V15H20V18H15V16H11V14H7Z','#00c000'),path('M9 6H10V11H13V14H17V18H15V15H12V12H9Z',yellow),rect(12,24,7,3,gray),rect(8,27,15,2,black),rect(21,18,10,13,black),rect(22,19,8,11,navy),path('M23 20H26V24H24V25H23V24H25V23H23Z',white),path('M27 20H30V21H28V22H30V26H27V25H29V23H27Z',white)],32,32)
+    # A simple 95 badge, readable at toolbar size without a font dependency.
+    digits = (("11111", "10001", "10001", "11111", "00001", "00001", "11111"),
+              ("11111", "10000", "10000", "11111", "00001", "00001", "11111"))
+    parts = [rect(0, 0, 32, 32, navy)]
+    for index, rows in enumerate(digits):
+        for y, row in enumerate(rows):
+            for x, pixel in enumerate(row):
+                if pixel == "1":
+                    parts.append(rect(5 + index * 12 + x * 2, 9 + y * 2, 2, 2, white))
+    save('retro', parts, 32, 32)
+
 
 
 if __name__ == '__main__':
