@@ -247,6 +247,6 @@ GitHub ActionsではPythonの構文とインストールZIPを検査している
 python3 scripts/build_plugin.py
 ```
 
-出力は`dist/qgis_but_its_1995.zip`．ZIP直下に`qgis_but_its_1995/`を置き，その中に`metadata.txt`と`__init__.py`などを収める．記事や撮影用の地図データは含めない．QGISの「ZIPからインストール」で読み込める構成である．リポジトリは現在Privateで，GitHubリリースは作成していない．
+出力は`dist/qgis_but_its_1995.zip`．ZIP直下に`qgis_but_its_1995/`を置き，その中に`metadata.txt`と`__init__.py`などを収める．記事や撮影用の地図データは含めない．QGISの「ZIPからインストール」で読み込める構成である．ソースは [GitHubで公開](https://github.com/tsujl/qgis-but-its-1995) しており，[インストール用ZIP（0.1.2）](https://github.com/tsujl/qgis-but-its-1995/raw/refs/heads/main/downloads/qgis_but_its_1995-0.1.2.zip) もリポジトリ内から取得できる．GitHubリリースは作成していない．
 
 実装と検証作業にはCodexを使用した．

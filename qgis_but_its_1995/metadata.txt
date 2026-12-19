@@ -1,7 +1,7 @@
 [general]
 name=QGIS but it’s 1995
-description=A Windows 95 inspired skin. Raised buttons. Navy title bars. Absolutely no cloud required.
-about=A reversible classic skin for QGIS: silver controls, hard bevels, navy selection, and original pixel icons. Enable the plugin to travel to 1995. Toggle the 95 button to come back. Native OS window decorations and map rendering are left alone.
+description=QGIS, but the UI never made it past 1995.
+about=Modern GIS, 1995 UI. Raised buttons, navy selections, and pixel icons. Toggle 1995 mode to switch the skin on or off. Native OS window decorations and map rendering are left alone.
 version=0.1.2
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
