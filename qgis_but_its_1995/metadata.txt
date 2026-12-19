@@ -2,7 +2,7 @@
 name=QGIS but it’s 1995
 description=QGIS, but the UI never made it past 1995.
 about=Modern GIS, 1995 UI. Raised buttons, navy selections, and pixel icons. Toggle 1995 mode to switch the skin on or off. Native OS window decorations and map rendering are left alone.
-version=0.1.2
+version=1.0.0
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
 author=tsujl
@@ -13,5 +13,5 @@ homepage=https://github.com/tsujl/qgis-but-its-1995
 category=Plugins
 tags=theme,retro,windows95,1995,gui,qss
 icon=assets/icons/retro.svg
-experimental=True
+experimental=False
 hasProcessingProvider=no

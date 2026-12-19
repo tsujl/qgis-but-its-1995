@@ -15,7 +15,7 @@ Basemap: © [BKG](https://www.bkg.bund.de) (2026),
 
 ## Install
 
-1. Download the [plugin ZIP](https://github.com/tsujl/qgis-but-its-1995/raw/refs/heads/main/downloads/qgis_but_its_1995-0.1.2.zip).
+1. Download the [plugin ZIP](https://github.com/tsujl/qgis-but-its-1995/raw/refs/heads/main/downloads/qgis_but_its_1995-1.0.0.zip).
 2. In QGIS: **Plugins → Manage and Install Plugins → Install from ZIP**.
 3. Select the ZIP and enable **QGIS but it’s 1995**.
 
